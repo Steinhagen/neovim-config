@@ -82,6 +82,28 @@ local function ensure_setup()
             },
           })
         end,
+
+        -- Antigravity CLI ships an ACP server (`agy acp`) and is already signed
+        -- in through `agy login`. Its session/new configOptions expose the
+        -- model, thinking level and execution mode, and it defaults to Gemini
+        -- Helium, so CodeCompanion's /model picker lists Helium as well.
+        agy = function()
+          return require('codecompanion.adapters').extend('opencode', {
+            name = 'agy',
+            formatted_name = 'Antigravity',
+            commands = {
+              default = { 'agy', 'acp' },
+            },
+            defaults = {
+              timeout = 30000, -- handshake only; prompts stream without one
+              session_config_options = {
+                -- Resolved against the values advertised by session/new.
+                model = 'gemini-helium',
+                thought_level = 'high',
+              },
+            },
+          })
+        end,
       },
       http = {
         -- Local llama-server (services.llama-cpp on middle-ring, loopback only).
@@ -205,3 +227,14 @@ map({ 'n', 'v' }, mapping_key_prefix .. 'H', function()
   end
   require('codecompanion').chat { params = { adapter = 'dsh' } }
 end, { desc = 'Code Companion - DeepSeek Harness chat' })
+
+-- Antigravity chat (ACP, Gemini Helium by default). Like DSH it runs its own
+-- tools and edits files itself; the model, thinking level and mode are
+-- selectable from the chat's config-option picker.
+map({ 'n', 'v' }, mapping_key_prefix .. 'G', function()
+  ensure_setup()
+  if vim.fn.executable 'agy' == 0 then
+    return vim.notify('agy is not on PATH (install antigravity-cli)', vim.log.levels.ERROR)
+  end
+  require('codecompanion').chat { params = { adapter = 'agy' } }
+end, { desc = 'Code Companion - Antigravity (Gemini Helium) chat' })

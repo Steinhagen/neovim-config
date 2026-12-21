@@ -15,7 +15,16 @@ local KILL_WINDOW = 'pkill -f "[t]ypst-preview-browser" >/dev/null 2>&1'
 -- One `%s`: typst-preview formats the preview URL into it. Chromium's stderr is
 -- dropped because it always complains about VA-API/Vulkan on Wayland and
 -- typst-preview would surface that as "opening link failed" on every toggle.
-local OPEN_CMD = 'chromium --user-data-dir=/tmp/typst-preview-browser --app=%s --window-size=960,1040 --class=TypstPreview 2>/dev/null'
+--
+-- `--profile-directory` is what separates this window from other Chromium app
+-- windows in the task manager: Chromium builds the window id as
+-- `chrome-<URL host>__-<profile directory>`, so with the default directory this
+-- preview was "chrome-127.0.0.1__-Default" — the same id as the DeepSeek
+-- Harness launcher, whose StartupWMClass matched, and KWin grouped both windows
+-- under it. A named directory gives this window its own id, and since no
+-- .desktop entry claims it, it keeps its page title and favicon. `--class` does
+-- not help here: Chromium ignores it on Wayland.
+local OPEN_CMD = 'chromium --user-data-dir=/tmp/typst-preview-browser --profile-directory=TypstPreview --app=%s --window-size=960,1040 2>/dev/null'
 
 require('typst-preview').setup {
   backend = 'tinymist',
