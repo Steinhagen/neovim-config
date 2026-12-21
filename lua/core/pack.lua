@@ -39,9 +39,6 @@ local plugins = {
   'https://github.com/mfussenegger/nvim-dap',
   'https://github.com/igorlfs/nvim-dap-view',
 
-  -- toggleterm
-  'https://github.com/akinsho/toggleterm.nvim',
-
   -- treesitter
   'https://github.com/nvim-treesitter/nvim-treesitter',
 

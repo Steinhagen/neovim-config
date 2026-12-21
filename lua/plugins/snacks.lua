@@ -5,6 +5,7 @@ require('snacks').setup {
   git = {},
   image = require 'plugins.opts.snacks.image',
   picker = require 'plugins.opts.snacks.picker',
+  terminal = require 'plugins.opts.snacks.terminal',
   zen = require 'plugins.opts.snacks.zen',
 }
 
@@ -75,3 +76,4 @@ map("n", "<leader>sS", function() Snacks.picker.lsp_workspace_symbols() end, { d
 
 -- Other
 map({ "n", "x" }, "<leader>Z",  function() Snacks.zen() end, { desc = "Toggle Zen Mode" })
+map({ "n", "t" }, [[<C-\>]], function() Snacks.terminal.toggle() end, { desc = "Toggle terminal" })
