@@ -188,6 +188,14 @@ servers = {
     root_markers = { '.qmlls.ini', 'CMakeLists.txt' },
   },
   ruff = {},
+  rust_analyzer = {
+    settings = {
+      ['rust-analyzer'] = {
+        cargo = { allFeatures = true },
+        check = { command = 'clippy' },
+      },
+    },
+  },
   tailwindcss = {},
   terraformls = {},
   ts_ls = {},
