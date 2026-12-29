@@ -130,7 +130,6 @@ servers = {
   clangd = {
     cmd = { 'clangd', '--background-index', '--pch-storage=memory', '--query-driver=' .. gcc_path },
   },
-  cmake = {},
   cssls = {},
   dockerls = {},
   html = { filetypes = { 'html', 'twig', 'hbs' } },
@@ -155,6 +154,7 @@ servers = {
       },
     },
   },
+  neocmake = {},
   pylsp = {
     settings = {
       pylsp = {
