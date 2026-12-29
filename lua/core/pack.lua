@@ -120,4 +120,19 @@ if not utils.is_nixos() then
   table.insert(plugins, 'https://github.com/jayp0521/mason-null-ls.nvim')
 end
 
+-- Keep compiled Tree-sitter parsers in sync with nvim-treesitter's queries
+-- whenever the plugin is installed or updated via `vim.pack`.
+vim.api.nvim_create_autocmd('PackChanged', {
+  group = vim.api.nvim_create_augroup('PackHooks', { clear = true }),
+  callback = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if name == 'nvim-treesitter' and (kind == 'install' or kind == 'update') then
+      if not ev.data.active then
+        vim.cmd.packadd 'nvim-treesitter'
+      end
+      vim.cmd 'TSUpdate'
+    end
+  end,
+})
+
 vim.pack.add(plugins, { confirm = false })
